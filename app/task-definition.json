@@ -1,0 +1,19 @@
+{
+  "family": "capstone-app-task",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "cpu": "512",
+  "memory": "1024",
+  "executionRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::<ACCOUNT_ID>:role/capstone-task-role",
+  "containerDefinitions": [
+    {"name": "app", "image": "<ACCOUNT_ID>.dkr.ecr.ap-southeast-1.amazonaws.com/capstone-app:latest", "essential": true,
+     "portMappings": [{"containerPort": 8080}],
+     "environment": [{"name": "DB_HOST", "value": "<RDS_ENDPOINT>"}, {"name": "DB_USER", "value": "admin"}, {"name": "DB_NAME", "value": "appdb"}, {"name": "AWS_XRAY_DAEMON_ADDRESS", "value": "127.0.0.1:2000"}],
+     "secrets": [{"name": "DB_PASS", "valueFrom": "<SECRETS_MANAGER_ARN>"}],
+     "logConfiguration": {"logDriver": "awslogs", "options": {"awslogs-group": "/capstone/app", "awslogs-region": "ap-southeast-1", "awslogs-stream-prefix": "app"}}},
+    {"name": "xray-daemon", "image": "public.ecr.aws/xray/aws-xray-daemon:latest", "essential": false,
+     "portMappings": [{"containerPort": 2000, "protocol": "udp"}],
+     "logConfiguration": {"logDriver": "awslogs", "options": {"awslogs-group": "/capstone/xray", "awslogs-region": "ap-southeast-1", "awslogs-stream-prefix": "xray"}}}
+  ]
+}

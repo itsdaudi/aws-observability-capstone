@@ -1,0 +1,5 @@
+[
+ {"Id":"e1","Expression":"100*m1/m2","Label":"Target5xxPercent","ReturnData":true},
+ {"Id":"m1","ReturnData":false,"MetricStat":{"Metric":{"Namespace":"AWS/ApplicationELB","MetricName":"HTTPCode_Target_5XX_Count","Dimensions":[{"Name":"LoadBalancer","Value":"app/capstone-alb/b1f8b1be98b84b38"}]},"Period":60,"Stat":"Sum"}},
+ {"Id":"m2","ReturnData":false,"MetricStat":{"Metric":{"Namespace":"AWS/ApplicationELB","MetricName":"RequestCount","Dimensions":[{"Name":"LoadBalancer","Value":"app/capstone-alb/b1f8b1be98b84b38"}]},"Period":60,"Stat":"Sum"}}
+]

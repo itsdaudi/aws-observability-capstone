@@ -1,0 +1,7 @@
+{"widgets":[
+{"type":"metric","x":0,"y":0,"width":12,"height":6,"properties":{"title":"ALB requests and 5xx","region":"ap-southeast-1","stat":"Sum","period":60,"metrics":[["AWS/ApplicationELB","RequestCount","LoadBalancer","app/capstone-alb/b1f8b1be98b84b38"],[".","HTTPCode_Target_5XX_Count",".","."]]}},
+{"type":"metric","x":12,"y":0,"width":12,"height":6,"properties":{"title":"ECS CPU and memory","region":"ap-southeast-1","stat":"Average","period":60,"metrics":[["AWS/ECS","CPUUtilization","ClusterName","capstone-cluster","ServiceName","capstone-app-svc"],[".","MemoryUtilization",".",".",".","."]]}},
+{"type":"metric","x":0,"y":6,"width":12,"height":6,"properties":{"title":"RDS connections and latency","region":"ap-southeast-1","stat":"Average","period":60,"metrics":[["AWS/RDS","DatabaseConnections","DBInstanceIdentifier","capstone-db"],[".","ReadLatency",".","."],[".","WriteLatency",".","."]]}},
+{"type":"alarm","x":12,"y":6,"width":12,"height":6,"properties":{"title":"Alarm status","alarms":["arn:aws:cloudwatch:ap-southeast-1:325657596892:alarm:capstone-ecs-cpu-high","arn:aws:cloudwatch:ap-southeast-1:325657596892:alarm:capstone-alb-5xx-high","arn:aws:cloudwatch:ap-southeast-1:325657596892:alarm:capstone-error-count-high"]}},
+{"type":"metric","x":0,"y":12,"width":12,"height":6,"properties":{"title":"App ErrorCount","region":"ap-southeast-1","stat":"Sum","period":60,"metrics":[["Custom/App","ErrorCount"]]}}
+]}
