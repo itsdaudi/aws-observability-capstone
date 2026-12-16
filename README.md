@@ -149,9 +149,6 @@ Replace the `<ACCOUNT_ID>`, `<RDS_ENDPOINT>` and `<SECRETS_MANAGER_ARN>` placeho
 - Move the database password to AWS Secrets Manager and scope the Lambda role to specific resources.
 - Add a runbook link to each alarm notification.
 
-## Cleanup
-
-Delete the ECS service and cluster, ALB and target group, EC2 instance, RDS instance, alarms, dashboard, Lambda, EventBridge rule, SNS topic, ECR repository, log groups and IAM roles when finished, to avoid charges.
 
 ## Security note
 
